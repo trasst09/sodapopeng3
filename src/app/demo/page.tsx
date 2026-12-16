@@ -69,7 +69,7 @@ export default function DemoControls() {
         <h2 className="text-lg font-bold">Open the three sides</h2>
         <div className="mt-3 flex flex-wrap gap-3">
           {[["/student", "Student"], ["/restaurant", "Restaurant"], ["/ops", "Ops"]].map(([href, label]) => (
-            <a key={href} href={href} target="_blank" rel="noopener" className={btn("ghost", "sm")}>{label} ↗</a>
+            <Link key={href} href={href} target="_blank" rel="noopener" className={btn("ghost", "sm")}>{label} ↗</Link>
           ))}
         </div>
       </Card>

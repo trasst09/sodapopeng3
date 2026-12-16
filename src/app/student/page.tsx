@@ -117,7 +117,7 @@ export default function TodayFeed() {
             {active.size ? "Try removing a filter." : "Check back after 5pm, when kitchens start posting."}
           </EmptyState>
         ) : (
-          shown.map(({ bag, r, avail }) => <BagCard key={bag.id} bag={bag} restaurant={r} availability={avail} href={`/student/bag/${bag.id}`} />)
+          shown.map(({ bag, r, avail }) => <BagCard key={bag.id} bag={bag} restaurant={r} availability={avail} href={`/student/bag?id=${bag.id}`} />)
         )}
       </div>
     </div>

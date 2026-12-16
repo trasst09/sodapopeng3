@@ -36,7 +36,7 @@ function OrderRow({ o }: { o: Order }) {
   const r = restaurants.find((x) => x.id === o.restaurantId)!;
   const w = dropWindows.find((x) => x.id === o.dropWindowId);
   return (
-    <Link href={`/student/orders/${o.id}`} className="flex items-center gap-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-stone-200/70 hover:shadow-md">
+    <Link href={`/student/orders/view?id=${o.id}`} className="flex items-center gap-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-stone-200/70 hover:shadow-md">
       <Avatar r={r} />
       <div className="min-w-0 flex-1">
         <p className="truncate font-semibold">{o.items.map((i) => `${i.qty > 1 ? `${i.qty}× ` : ""}${itemTitle(bags, i.bagId)}`).join(", ")}</p>

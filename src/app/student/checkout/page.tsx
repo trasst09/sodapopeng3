@@ -49,7 +49,7 @@ export default function Checkout() {
     const res = placeOrder(chosen, spotId);
     if (!res.ok) return setError(res.error);
     setPlacing(true);
-    router.push(`/student/orders/${res.order.id}?new=1`);
+    router.push(`/student/orders/view?id=${res.order.id}&new=1`);
   };
 
   return (

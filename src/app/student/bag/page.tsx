@@ -1,14 +1,22 @@
 "use client";
-import { useParams, useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useState } from "react";
 import { Gift, Minus, Plus, Star, Users } from "lucide-react";
 import { useAppStore, useNow } from "@/store/useAppStore";
 import { availableWindows, bagAvailability, fmtHM, fmtTime } from "@/lib/time";
 import { discountPercent, money, round2 } from "@/lib/pricing";
 import { Avatar, BackLink, DietaryTags, EmptyState, btn } from "@/components/ui";
 
-export default function BagDetail() {
-  const { id } = useParams<{ id: string }>();
+export default function BagDetailPage() {
+  return (
+    <Suspense>
+      <BagDetail />
+    </Suspense>
+  );
+}
+
+function BagDetail() {
+  const id = useSearchParams().get("id");
   const router = useRouter();
   const { bags, restaurants, dropWindows, cart, addToCart } = useAppStore();
   const now = useNow();

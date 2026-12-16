@@ -40,6 +40,12 @@ Rename the app, change colors, the delivery fee, or the platform fee in [src/con
 
 Tips: **Simulate 5 orders** on `/demo` makes the restaurant and ops screens look busy. Setting the clock to 9:15 PM shows cutoffs in action (only the late drop is still open).
 
+## Live on GitHub Pages
+
+**https://trasst09.github.io/sodapopeng3/** (student app: `/sodapopeng3/student/`, demo controls: `/sodapopeng3/demo/`)
+
+Every push to `main` runs [.github/workflows/pages.yml](.github/workflows/pages.yml): tests, then a static export (`PAGES_BASE_PATH=/<repo name>` turns on `output: "export"` and the base path in `next.config.ts`), then deploys `out/` to Pages. Bag and order pages use query strings (`/student/bag/?id=b1`) because a static site can't have per-ID routes.
+
 ## Deploy to Vercel
 
 It's a stock Next.js app, so no config is needed.

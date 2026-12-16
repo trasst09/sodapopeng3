@@ -1,6 +1,6 @@
 "use client";
-import { useParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
 import { Check, MapPin } from "lucide-react";
 import { useAppStore, useNow } from "@/store/useAppStore";
 import { FLOW, STATUS_LABEL, canCancel } from "@/lib/orderStatus";
@@ -17,15 +17,25 @@ const CONFETTI = Array.from({ length: 24 }, (_, i) => ({
   color: COLORS[i % COLORS.length],
 }));
 
-export default function OrderDetail() {
-  const { id } = useParams<{ id: string }>();
+export default function OrderDetailPage() {
+  return (
+    <Suspense>
+      <OrderDetail />
+    </Suspense>
+  );
+}
+
+function OrderDetail() {
+  const id = useSearchParams().get("id");
   const { orders, restaurants, bags, dropWindows, pickupSpots, advanceOrder, cancelOrder } = useAppStore();
   const now = useNow();
   const [celebrate, setCelebrate] = useState(false);
 
   useEffect(() => {
-    if (!new URLSearchParams(window.location.search).has("new")) return;
-    window.history.replaceState(null, "", window.location.pathname);
+    const params = new URLSearchParams(window.location.search);
+    if (!params.has("new")) return;
+    params.delete("new");
+    window.history.replaceState(null, "", `${window.location.pathname}?${params}`);
     const show = setTimeout(() => setCelebrate(true), 0);
     const hide = setTimeout(() => setCelebrate(false), 2200);
     return () => { clearTimeout(show); clearTimeout(hide); };
