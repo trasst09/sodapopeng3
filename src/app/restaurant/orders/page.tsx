@@ -24,7 +24,7 @@ export default function RestaurantOrders() {
 
   return (
     <div className="mx-auto max-w-4xl space-y-6">
-      <h1 className="text-3xl font-extrabold">Orders</h1>
+      <h1 className="text-5xl">Orders</h1>
       <div className="flex flex-wrap gap-2" role="tablist">
         {TABS.map((t) => {
           const n = mine.filter((o) => t.statuses.includes(o.status)).length;

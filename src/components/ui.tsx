@@ -2,7 +2,41 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Leaf, Sprout, Moon, WheatOff, Nut, MilkOff } from "lucide-react";
 import { STATUS_LABEL } from "@/lib/orderStatus";
+import { APP_NAME } from "@/config/brand";
 import type { DietaryTag, OrderStatus, Restaurant } from "@/types";
+
+/** The four-people pinwheel from the pitch deck. */
+export function LogoMark({ className = "size-9" }: { className?: string }) {
+  return (
+    <svg viewBox="40 45 400 400" className={className} aria-hidden>
+      <g fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="54">
+        <path d="M177 132 237 192 343 92" className="stroke-brand" />
+        <path d="M127 393 237 290 297 350" className="stroke-brand" />
+        <path d="M82 142 180 240 120 300" className="stroke-steel" />
+        <path d="M348 182 288 240 396 342" className="stroke-steel" />
+      </g>
+      <circle cx="238" cy="78" r="26" className="fill-brand" />
+      <circle cx="238" cy="405" r="26" className="fill-brand" />
+      <circle cx="72" cy="240" r="26" className="fill-steel" />
+      <circle cx="403" cy="240" r="26" className="fill-steel" />
+    </svg>
+  );
+}
+
+export function Logo({ className = "", mark = "size-10", sub }: { className?: string; mark?: string; sub?: string }) {
+  const [a, ...rest] = APP_NAME.toUpperCase().split(" ");
+  return (
+    <span className={`inline-flex items-center gap-2 ${className}`}>
+      <LogoMark className={mark} />
+      <span className="text-[15px] leading-[0.95] font-extrabold tracking-tight text-brand">
+        {a}
+        <br />
+        {rest.join(" ")}
+        {sub && <span className="mt-1 block text-[10px] font-semibold tracking-widest text-accent">{sub}</span>}
+      </span>
+    </span>
+  );
+}
 
 export function Avatar({ r, size = "md" }: { r: Pick<Restaurant, "emoji" | "cuisine">; size?: "sm" | "md" | "lg" }) {
   const s = { sm: "size-8 text-base", md: "size-11 text-xl", lg: "size-16 text-3xl" }[size];
@@ -48,8 +82,8 @@ const STATUS_CLS: Record<OrderStatus, string> = {
   placed: "bg-amber-100 text-amber-900",
   accepted: "bg-sky-100 text-sky-900",
   packed: "bg-indigo-100 text-indigo-900",
-  picked_up: "bg-accent-soft text-accent",
-  delivered: "bg-brand-soft text-brand-dark",
+  picked_up: "bg-steel text-brand",
+  delivered: "bg-brand text-white",
   collected: "bg-stone-100 text-stone-700",
   cancelled: "bg-red-50 text-red-700",
 };
@@ -74,7 +108,7 @@ export function Card({ children, className = "", hero }: { children: ReactNode; 
 
 const BTN = {
   primary: "bg-brand text-white hover:bg-brand-dark disabled:bg-stone-300 disabled:text-stone-600",
-  accent: "bg-accent text-white hover:brightness-110 disabled:bg-stone-300 disabled:text-stone-600",
+  accent: "bg-steel text-brand hover:brightness-95 disabled:bg-stone-300 disabled:text-stone-600",
   ghost: "bg-white text-ink ring-1 ring-stone-300 hover:bg-stone-50 disabled:text-stone-400",
   danger: "bg-white text-red-700 ring-1 ring-red-200 hover:bg-red-50",
 };

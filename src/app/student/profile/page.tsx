@@ -19,7 +19,7 @@ export default function Profile() {
           {student.name.split(" ").map((n) => n[0]).join("")}
         </span>
         <div>
-          <h1 className="text-2xl font-extrabold">{student.name}</h1>
+          <h1 className="text-4xl">{student.name}</h1>
           <p className="text-stone-600">{student.email}</p>
         </div>
       </header>
@@ -27,11 +27,11 @@ export default function Profile() {
       <div className="grid grid-cols-2 gap-3">
         <div className="rounded-2xl bg-brand p-4 text-white">
           <p className="text-sm opacity-90">Total saved</p>
-          <p className="text-3xl font-extrabold">{money(student.totalSaved)}</p>
+          <p className="font-display text-5xl leading-none">{money(student.totalSaved)}</p>
         </div>
         <div className="rounded-2xl bg-white p-4 ring-1 ring-stone-200/70">
           <p className="text-sm text-stone-600">Meals rescued from the trash</p>
-          <p className="text-3xl font-extrabold text-brand">{student.mealsRescued}</p>
+          <p className="font-display text-5xl leading-none text-brand">{student.mealsRescued}</p>
           <p className="text-xs text-stone-500">≈ {(student.mealsRescued * CO2_PER_MEAL_KG).toFixed(1)} kg CO₂ avoided (estimate)</p>
         </div>
       </div>

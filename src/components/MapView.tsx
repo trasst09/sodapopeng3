@@ -47,7 +47,7 @@ export default function MapView({ pins, lines = [], onPinClick, className = "h-7
     <MapContainer center={[47.659, -122.311]} zoom={15} scrollWheelZoom={false} className={`z-0 w-full rounded-2xl ${className}`}>
       <TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
       {lines.map((l, i) => (
-        <Polyline key={i} positions={l} pathOptions={{ color: "#4B2E83", weight: 4, dashArray: "6 8" }} />
+        <Polyline key={i} positions={l} pathOptions={{ color: "#342D47", weight: 4, dashArray: "6 8" }} />
       ))}
       {pins.map((p) => (
         <Marker key={p.id} position={[p.lat, p.lng]} icon={icon(p)} eventHandlers={{ click: () => onPinClick?.(p.id) }} keyboard>

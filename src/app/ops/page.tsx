@@ -7,7 +7,7 @@ import { canDeliver, canPickUp, getBatches, isBatchDone, type Batch } from "@/li
 import { courierArrivesAt, fmtTime, isWindowOpen, todayStr } from "@/lib/time";
 import { APP_NAME } from "@/config/brand";
 import { LazyMap, type Pin } from "@/components/Map";
-import { Avatar, EmptyState, StatusPill, btn } from "@/components/ui";
+import { Avatar, EmptyState, Logo, StatusPill, btn } from "@/components/ui";
 
 const key = (b: Pick<Batch, "dropWindowId" | "pickupSpotId">) => `${b.dropWindowId}|${b.pickupSpotId}`;
 
@@ -31,12 +31,12 @@ export default function OpsBoard() {
 
   return (
     <div className="min-h-dvh">
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 bg-white px-5 py-4">
-        <div className="flex items-center gap-3">
-          <Bike className="size-7 text-accent" aria-hidden />
-          <div>
-            <Link href="/" className="text-sm font-semibold text-brand">{APP_NAME}</Link>
-            <h1 className="text-xl font-extrabold leading-tight">Ops · Tonight&apos;s drops</h1>
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-brand/10 bg-white/80 px-5 py-4 backdrop-blur">
+        <div className="flex items-center gap-5">
+          <Link href="/" aria-label={`${APP_NAME} home`}><Logo /></Link>
+          <div className="flex items-center gap-2 border-l border-brand/15 pl-5">
+            <Bike className="size-6 text-accent" aria-hidden />
+            <h1 className="text-3xl">Ops · Tonight&apos;s drops</h1>
           </div>
         </div>
         <p className="text-sm font-semibold text-stone-600 tabular-nums">{fmtTime(now)} · {batches.length} batches · {batches.reduce((n, b) => n + b.orders.length, 0)} orders</p>
@@ -47,9 +47,9 @@ export default function OpsBoard() {
           {dropWindows.map((w) => {
             const col = batches.filter((b) => b.dropWindowId === w.id);
             return (
-              <section key={w.id} className="rounded-2xl bg-stone-100/80 p-3" aria-labelledby={`col-${w.id}`}>
+              <section key={w.id} className="rounded-2xl bg-brand/5 p-3" aria-labelledby={`col-${w.id}`}>
                 <div className="mb-3 flex items-baseline justify-between px-1">
-                  <h2 id={`col-${w.id}`} className="font-bold">{w.label}</h2>
+                  <h2 id={`col-${w.id}`} className="font-display text-2xl leading-none text-brand uppercase">{w.label}</h2>
                   <span className="text-xs font-semibold text-stone-500">{isWindowOpen(w, now) ? "Taking orders" : "Orders closed"}</span>
                 </div>
                 <p className="mb-3 px-1 text-xs text-stone-500">Courier at restaurants ~{fmtTime(courierArrivesAt(w, now))}</p>

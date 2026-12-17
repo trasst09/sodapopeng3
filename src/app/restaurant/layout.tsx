@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { BarChart3, ClipboardList, LayoutDashboard, PlusCircle } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
 import { APP_NAME } from "@/config/brand";
-import { Avatar } from "@/components/ui";
+import { Avatar, Logo } from "@/components/ui";
 
 const NAV = [
   { href: "/restaurant", label: "Dashboard", icon: LayoutDashboard },
@@ -22,9 +22,9 @@ export default function RestaurantLayout({ children }: { children: ReactNode }) 
 
   return (
     <div className="flex min-h-dvh flex-col lg:flex-row">
-      <aside className="border-b border-stone-200 bg-white lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-64 lg:flex-col lg:border-r lg:border-b-0">
+      <aside className="border-b border-brand/10 bg-white/80 backdrop-blur lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-64 lg:flex-col lg:border-r lg:border-b-0">
         <div className="flex items-center justify-between gap-3 p-4 lg:block">
-          <Link href="/" className="text-lg font-extrabold text-brand">{APP_NAME}<span className="ml-1 text-xs font-semibold text-stone-500">for restaurants</span></Link>
+          <Link href="/" aria-label={`${APP_NAME} home`}><Logo sub="FOR RESTAURANTS" /></Link>
           <label className="flex items-center gap-2 lg:mt-5 lg:rounded-xl lg:bg-stone-50 lg:p-2 lg:ring-1 lg:ring-stone-200">
             <Avatar r={r} size="sm" />
             <span className="sr-only">Restaurant</span>

@@ -67,16 +67,16 @@ function BagDetail() {
               <Gift className="size-3.5" aria-hidden /> Surprise bag
             </span>
           )}
-          <h1 className="text-2xl font-extrabold leading-tight">{bag.title}</h1>
+          <h1 className="text-4xl">{bag.title}</h1>
           <p className="mt-2 text-stone-700">{bag.description}</p>
         </div>
 
         <div className="flex items-center justify-between rounded-2xl bg-white p-4 ring-1 ring-stone-200/70">
           <div>
-            <p className="text-3xl font-extrabold text-brand">{money(bag.price)}</p>
+            <p className="font-display text-5xl leading-none text-brand">{money(bag.price)}</p>
             <p className="text-sm text-stone-500"><span className="line-through">{money(bag.originalPrice)}</span> · save {money(round2(bag.originalPrice - bag.price))}</p>
           </div>
-          <span className="rounded-xl bg-brand px-3 py-2 text-2xl font-extrabold text-white">-{discountPercent(bag)}%</span>
+          <span className="rounded-xl bg-steel px-3 py-1.5 font-display text-4xl leading-none text-brand">-{discountPercent(bag)}%</span>
         </div>
 
         {bag.contentsHint?.length ? (

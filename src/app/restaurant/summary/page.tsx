@@ -28,33 +28,33 @@ export default function Summary() {
     <div className="mx-auto max-w-5xl space-y-6">
       <header>
         <p className="text-sm font-semibold text-stone-500">End of day · {r.name}</p>
-        <h1 className="text-3xl font-extrabold">Tonight, you turned waste into {money(payout(gross))}</h1>
+        <h1 className="text-5xl">Tonight, you turned waste into {money(payout(gross))}</h1>
       </header>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Card hero>
           <p className="text-sm opacity-90">Money recovered</p>
-          <p className="text-3xl font-extrabold">{money(payout(gross))}</p>
+          <p className="font-display text-5xl leading-none">{money(payout(gross))}</p>
           <p className="text-xs opacity-80">{money(gross)} sales − {Math.round(PLATFORM_FEE_RATE * 100)}% fee</p>
         </Card>
         <Card>
           <p className="text-sm text-stone-600">Bags sold</p>
-          <p className="text-3xl font-extrabold">{sold} <span className="text-lg text-stone-400">of {posted}</span></p>
+          <p className="font-display text-5xl leading-none">{sold} <span className="text-lg text-stone-400">of {posted}</span></p>
           <div className="mt-2 h-2 rounded-full bg-stone-100" aria-hidden><div className="h-2 rounded-full bg-brand" style={{ width: `${posted ? (sold / posted) * 100 : 0}%` }} /></div>
         </Card>
         <Card>
           <p className="text-sm text-stone-600">Meals saved</p>
-          <p className="text-3xl font-extrabold text-brand">{meals}</p>
+          <p className="font-display text-5xl leading-none text-brand">{meals}</p>
         </Card>
         <Card>
           <p className="text-sm text-stone-600">Food kept out of the trash</p>
-          <p className="text-3xl font-extrabold text-brand">{(meals * KG_PER_MEAL).toFixed(1)} kg</p>
+          <p className="font-display text-5xl leading-none text-brand">{(meals * KG_PER_MEAL).toFixed(1)} kg</p>
           <p className="text-xs text-stone-500">Estimate, ~{KG_PER_MEAL} kg per meal</p>
         </Card>
       </div>
 
       <Card>
-        <h2 className="text-lg font-bold">Sales by drop window</h2>
+        <h2 className="font-display text-3xl leading-none text-brand uppercase">Sales by drop window</h2>
         <div className="mt-6 flex h-56 items-end gap-4 sm:gap-8" role="img" aria-label={byWindow.map((x) => `${x.w.label}: ${x.bags} bags`).join(", ")}>
           {byWindow.map(({ w, bags: n, revenue }) => (
             <div key={w.id} className="flex h-full flex-1 flex-col items-center justify-end gap-2">

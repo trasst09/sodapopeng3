@@ -4,7 +4,7 @@ import { useState } from "react";
 import { FastForward, RotateCcw, Zap } from "lucide-react";
 import { useAppStore, useNow } from "@/store/useAppStore";
 import { DEFAULT_DEMO_TIME, fmtTime } from "@/lib/time";
-import { Card, btn } from "@/components/ui";
+import { Card, Logo, btn } from "@/components/ui";
 
 const PRESETS = [
   { t: "17:15", label: "5:15 PM" },
@@ -21,15 +21,15 @@ export default function DemoControls() {
   return (
     <main className="mx-auto w-full max-w-3xl space-y-6 p-5 py-10">
       <header>
-        <Link href="/" className="text-sm font-semibold text-brand">← Home</Link>
-        <h1 className="mt-2 text-3xl font-extrabold">Demo controls</h1>
+        <Link href="/" aria-label="Home"><Logo /></Link>
+        <h1 className="mt-8 text-6xl text-steel">Demo controls</h1>
         <p className="text-stone-600">Changes sync to every open tab within a second.</p>
       </header>
 
       <Card className="space-y-4">
         <div className="flex items-baseline justify-between">
-          <h2 className="text-lg font-bold">Clock</h2>
-          <p className="text-2xl font-extrabold tabular-nums text-brand">{fmtTime(now)}</p>
+          <h2 className="font-display text-3xl leading-none text-brand uppercase">Clock</h2>
+          <p className="font-display text-4xl leading-none text-brand">{fmtTime(now)}</p>
         </div>
         <div className="flex flex-wrap items-end gap-3">
           {PRESETS.map((p) => (
@@ -66,7 +66,7 @@ export default function DemoControls() {
       {msg && <p role="status" className="rounded-xl bg-brand-soft p-3 text-sm font-semibold text-brand-dark">{msg}</p>}
 
       <Card>
-        <h2 className="text-lg font-bold">Open the three sides</h2>
+        <h2 className="font-display text-3xl leading-none text-brand uppercase">Open the three sides</h2>
         <div className="mt-3 flex flex-wrap gap-3">
           {[["/student", "Student"], ["/restaurant", "Restaurant"], ["/ops", "Ops"]].map(([href, label]) => (
             <Link key={href} href={href} target="_blank" rel="noopener" className={btn("ghost", "sm")}>{label} ↗</Link>

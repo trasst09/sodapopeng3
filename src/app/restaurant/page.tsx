@@ -27,7 +27,7 @@ export default function Dashboard() {
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-sm font-semibold text-stone-500">{fmtTime(now)} · Tonight</p>
-          <h1 className="text-3xl font-extrabold">{r.name}</h1>
+          <h1 className="text-5xl">{r.name}</h1>
         </div>
         <Link href="/restaurant/post" className={btn("primary")}><PlusCircle className="size-5" aria-hidden /> Post surplus</Link>
       </header>
@@ -35,22 +35,22 @@ export default function Dashboard() {
       <div className="grid gap-4 sm:grid-cols-3">
         <Card hero>
           <p className="text-sm opacity-90">Money recovered today</p>
-          <p className="text-4xl font-extrabold">{money(recovered)}</p>
+          <p className="font-display text-5xl leading-none">{money(recovered)}</p>
           <p className="text-xs opacity-80">Your payout after the platform fee</p>
         </Card>
         <Card>
           <p className="text-sm text-stone-600">Bags sold</p>
-          <p className="text-4xl font-extrabold">{sold}<span className="text-lg text-stone-400"> / {myBags.reduce((n, b) => n + b.quantityTotal, 0)}</span></p>
+          <p className="font-display text-5xl leading-none">{sold}<span className="text-lg text-stone-400"> / {myBags.reduce((n, b) => n + b.quantityTotal, 0)}</span></p>
         </Card>
         <Card>
           <p className="text-sm text-stone-600">Need action</p>
-          <p className="text-4xl font-extrabold text-accent">{incoming.length}</p>
+          <p className="font-display text-5xl leading-none text-accent">{incoming.length}</p>
         </Card>
       </div>
 
       <div className="grid gap-6 xl:grid-cols-5">
         <Card className="xl:col-span-3">
-          <h2 className="text-lg font-bold">Incoming orders</h2>
+          <h2 className="font-display text-3xl leading-none text-brand uppercase">Incoming orders</h2>
           {incoming.length ? (
             <ul className="mt-3 space-y-2">
               {incoming.map((o) => <RestaurantOrderRow key={o.id} o={o} fresh={!seen.has(o.id)} />)}
@@ -61,7 +61,7 @@ export default function Dashboard() {
         </Card>
 
         <Card className="xl:col-span-2">
-          <h2 className="text-lg font-bold">Tonight&apos;s listings</h2>
+          <h2 className="font-display text-3xl leading-none text-brand uppercase">Tonight&apos;s listings</h2>
           {myBags.length ? (
             <ul className="mt-3 divide-y divide-stone-100">
               {myBags.map((b) => (

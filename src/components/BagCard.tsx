@@ -34,9 +34,9 @@ export function BagCard({ bag, restaurant, availability = "available", href }: {
         </div>
       </div>
       <div className="flex flex-col items-end justify-between">
-        <span className="rounded-lg bg-brand px-2 py-1 text-sm font-bold text-white">-{discountPercent(bag)}%</span>
+        <span className="rounded-lg bg-steel px-2 py-0.5 font-display text-xl leading-none text-brand">-{discountPercent(bag)}%</span>
         <div className="text-right">
-          <p className="text-xl font-extrabold text-brand">{money(bag.price)}</p>
+          <p className="font-display text-3xl leading-none text-brand">{money(bag.price)}</p>
           <p className="text-xs text-stone-500 line-through">{money(bag.originalPrice)}</p>
         </div>
       </div>

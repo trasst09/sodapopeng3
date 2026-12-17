@@ -74,7 +74,7 @@ function PostForm() {
 
   return (
     <div className="mx-auto max-w-6xl">
-      <h1 className="text-3xl font-extrabold">{editing ? "Edit listing" : "Post surplus"}</h1>
+      <h1 className="text-5xl">{editing ? "Edit listing" : "Post surplus"}</h1>
       <p className="mt-1 text-stone-600">Students on campus see it the moment you post.</p>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_360px]">

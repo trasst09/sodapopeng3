@@ -16,7 +16,7 @@ export default function Orders() {
 
   return (
     <div className="space-y-6 p-4 pb-28">
-      <h1 className="text-2xl font-extrabold">Orders</h1>
+      <h1 className="text-4xl">Orders</h1>
       <section className="space-y-3">
         <h2 className="text-sm font-bold tracking-wider text-stone-500 uppercase">Active</h2>
         {active.length ? active.map((o) => <OrderRow key={o.id} o={o} />) : <EmptyState icon="🛵" title="No active orders">Grab something from tonight&apos;s feed.</EmptyState>}

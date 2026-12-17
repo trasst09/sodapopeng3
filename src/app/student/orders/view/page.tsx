@@ -9,7 +9,7 @@ import { money } from "@/lib/pricing";
 import { itemTitle } from "@/data/seed";
 import { Avatar, BackLink, EmptyState, StatusPill, btn } from "@/components/ui";
 
-const COLORS = ["#1F6F4A", "#4B2E83", "#F59E0B", "#EF4444", "#10B981", "#3B82F6"];
+const COLORS = ["#342D47", "#96B7C8", "#3F6D86", "#C9DAE3", "#221D31", "#F59E0B"];
 // ponytail: fixed confetti layout so render stays pure; 24 pieces is plenty.
 const CONFETTI = Array.from({ length: 24 }, (_, i) => ({
   dx: `${Math.round(Math.cos((i / 24) * Math.PI * 2) * (90 + (i % 4) * 30))}px`,
@@ -63,15 +63,15 @@ function OrderDetail() {
         <Avatar r={r} size="lg" />
         <div className="min-w-0 flex-1">
           <p className="text-sm text-stone-500">Order {o.id}</p>
-          <h1 className="text-xl font-extrabold">{r.name}</h1>
+          <h1 className="text-3xl">{r.name}</h1>
         </div>
         <StatusPill status={o.status} />
       </div>
 
       {o.status !== "cancelled" && o.status !== "collected" && (
-        <section className={`rounded-3xl p-5 text-center text-white ${o.status === "delivered" ? "bg-brand" : "bg-accent"}`}>
+        <section className={`rounded-3xl p-5 text-center ${o.status === "delivered" ? "bg-brand text-white" : "bg-steel text-brand"}`}>
           <p className="text-sm font-semibold opacity-90">Your pickup code</p>
-          <p className="mt-1 text-6xl font-black tracking-[0.2em] tabular-nums" aria-label={`Pickup code ${o.pickupCode.split("").join(" ")}`}>{o.pickupCode}</p>
+          <p className="mt-1 font-display text-8xl leading-none tracking-[0.12em]" aria-label={`Pickup code ${o.pickupCode.split("").join(" ")}`}>{o.pickupCode}</p>
           <p className="mt-2 text-sm opacity-90">
             {o.status === "delivered" ? "It's at your pickup spot. Show this code." : `${w.label} at ${spot.name}`}
           </p>

@@ -15,8 +15,8 @@ export const restaurants: Restaurant[] = [
 ];
 
 export const pickupSpots: PickupSpot[] = [
-  { id: "p1", name: "Husky Union Building (HUB), north entrance", area: "Central", lat: 47.6555, lng: -122.305, instructions: "Green Second Helping cart just inside the north doors. Show your code to the courier." },
-  { id: "p2", name: "Lander Hall lobby", area: "West Campus", lat: 47.6553, lng: -122.3152, instructions: "Shelf by the front desk, look for the green bags with your order number." },
+  { id: "p1", name: "Husky Union Building (HUB), north entrance", area: "Central", lat: 47.6555, lng: -122.305, instructions: "Second Helping cart just inside the north doors. Show your code to the courier." },
+  { id: "p2", name: "Lander Hall lobby", area: "West Campus", lat: 47.6553, lng: -122.3152, instructions: "Shelf by the front desk, look for the navy Second Helping bags with your order number." },
   { id: "p3", name: "Maple Hall front desk", area: "West Campus", lat: 47.6561, lng: -122.3143, instructions: "Ask the front desk for the Second Helping shelf, bags are labeled by code." },
   { id: "p4", name: "McCarty Hall lobby", area: "North Campus", lat: 47.6602, lng: -122.3046, instructions: "Rack to the left of the mailroom. Bags are sorted by last digit of your code." },
   { id: "p5", name: "Willow Hall entrance", area: "West Campus", lat: 47.6578, lng: -122.3137, instructions: "Courier waits outside the main entrance for 15 minutes after the drop." },

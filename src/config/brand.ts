@@ -1,7 +1,7 @@
 // Rename the app / tweak money rules here.
 export const APP_NAME = "Second Helping";
 export const TAGLINE = "Real restaurant food from the Ave for a few dollars, dropped at your dorm.";
-export const COLORS = { primary: "#1F6F4A", accent: "#4B2E83", background: "#FAF8F3" };
+export const COLORS = { primary: "#342D47", steel: "#96B7C8", background: "#F5F7F8" };
 
 export const DELIVERY_FEE = 1.49;
 export const PASS_NAME = "Husky Pass";

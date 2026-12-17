@@ -21,9 +21,9 @@ export default function StudentLayout({ children }: { children: ReactNode }) {
   const showCart = count > 0 && path !== "/student/checkout";
 
   return (
-    <div className="flex min-h-dvh justify-center bg-gradient-to-br from-brand-soft via-cream to-accent-soft sm:items-center sm:py-6">
-      <div className="relative flex h-dvh w-full flex-col overflow-hidden bg-cream sm:h-[880px] sm:max-h-[calc(100dvh-48px)] sm:max-w-[420px] sm:rounded-[48px] sm:border-[10px] sm:border-ink sm:shadow-2xl">
-        <div className="pointer-events-none absolute top-0 left-1/2 z-30 hidden h-6 w-32 -translate-x-1/2 rounded-b-2xl bg-ink sm:block" aria-hidden />
+    <div className="flex min-h-dvh justify-center sm:items-center sm:py-6">
+      <div className="relative flex h-dvh w-full flex-col overflow-hidden paper sm:h-[880px] sm:max-h-[calc(100dvh-48px)] sm:max-w-[420px] sm:rounded-[48px] sm:border-[10px] sm:border-brand sm:shadow-2xl">
+        <div className="pointer-events-none absolute top-0 left-1/2 z-30 hidden h-6 w-32 -translate-x-1/2 rounded-b-2xl bg-brand sm:block" aria-hidden />
         <div className="flex-1 overflow-y-auto sm:pt-5">{children}</div>
 
         {showCart && (

@@ -56,7 +56,7 @@ export default function Checkout() {
     <div className="space-y-6 p-4 pb-8">
       <div>
         <BackLink href="/student">Keep browsing</BackLink>
-        <h1 className="mt-2 text-2xl font-extrabold">Checkout</h1>
+        <h1 className="mt-2 text-4xl">Checkout</h1>
       </div>
 
       <section className="rounded-2xl bg-white p-4 ring-1 ring-stone-200/70">
@@ -122,7 +122,7 @@ export default function Checkout() {
         <Row label="Delivery" value={student.hasPass ? `Free with ${PASS_NAME}` : money(p.deliveryFee)} />
         {!student.hasPass && <p className="text-xs text-accent">Free with {PASS_NAME} ({money(PASS_PRICE)}/mo) — turn it on in Profile.</p>}
         <div className="border-t border-stone-100 pt-2">
-          <Row label={<span className="font-bold">Total</span>} value={<span className="text-lg font-extrabold">{money(p.total)}</span>} />
+          <Row label={<span className="font-bold">Total</span>} value={<span className="font-display text-3xl leading-none">{money(p.total)}</span>} />
         </div>
         <p className="rounded-xl bg-brand-soft px-3 py-2 text-center font-bold text-brand-dark">You&apos;re saving {money(p.savings)} 🎉</p>
       </section>

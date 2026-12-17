@@ -5,7 +5,7 @@ import { useAppStore, useNow } from "@/store/useAppStore";
 import { bagAvailability, fmtTime, todayStr } from "@/lib/time";
 import { BagCard } from "@/components/BagCard";
 import { LazyMap, type Pin } from "@/components/Map";
-import { EmptyState } from "@/components/ui";
+import { EmptyState, LogoMark } from "@/components/ui";
 import type { Bag, Restaurant } from "@/types";
 
 type Filter = { key: string; label: string; test: (b: Bag, r: Restaurant) => boolean };
@@ -62,8 +62,8 @@ export default function TodayFeed() {
   return (
     <div className="pb-36">
       <header className="sticky top-0 z-10 bg-cream/95 px-4 pt-4 pb-3 backdrop-blur">
-        <div className="flex items-baseline justify-between">
-          <h1 className="text-2xl font-extrabold tracking-tight">Tonight on the Ave</h1>
+        <div className="flex items-center justify-between gap-2">
+          <h1 className="flex items-center gap-2 text-4xl text-brand"><LogoMark className="size-8" /> Tonight on the Ave</h1>
           <span className="text-sm font-semibold text-stone-600 tabular-nums">{fmtTime(now)}</span>
         </div>
         <label className="mt-1 flex items-center gap-1.5 text-sm text-stone-700">
